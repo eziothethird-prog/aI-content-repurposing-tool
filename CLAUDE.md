@@ -78,3 +78,27 @@ mengubah kode.
 
 - Production **harus** `AI_PROVIDER=anthropic`. `nvidia` hanya untuk dev/testing lokal
   (free tier ~40 req/menit, bukan untuk production). Lihat DEPLOYMENT.md.
+
+## Catatan Khusus Prisma 7 (jangan tulis kode Prisma versi lama)
+
+Proyek ini terinstal Prisma **7.8.0** (rewrite besar, query engine pindah ke TypeScript).
+Ini mengubah beberapa hal secara fundamental dibanding kebiasaan Prisma 5/6 — jangan tulis
+pola lama berikut:
+
+- `new PrismaClient()` **tanpa** `adapter` akan **throw saat startup**, bukan sekadar warning.
+- `import { PrismaClient } from "@prisma/client"` **tidak akan resolve** di proyek ini —
+  generator schema pakai `output` kustom (`../lib/generated/prisma`), jadi `PrismaClient`
+  hanya bisa diimpor dari `lib/generated/prisma/client` (lihat `lib/prisma.ts`), bukan dari
+  paket `@prisma/client`.
+- `PrismaNeon` (dari `@prisma/adapter-neon`) menerima **objek config** (`{ connectionString }`),
+  **bukan** instance `Pool` — `new PrismaNeon(pool)` gagal type-check di versi ini.
+- Koneksi CLI (`migrate`, `generate`, `studio`) dikonfigurasi di **`prisma.config.ts`** (root
+  project), bukan `url` di blok `datasource` pada `schema.prisma`. `.env` tidak otomatis
+  ke-load oleh Prisma CLI — `prisma.config.ts` meng-import `dotenv/config` secara eksplisit.
+- `lib/prisma.ts` men-set `neonConfig.webSocketConstructor = ws` (paket `ws` + `@types/ws`)
+  karena adapter Neon connect lewat WebSocket; jangan hilangkan ini meski Node.js lokal
+  sudah punya `WebSocket` global, karena runtime Node di Vercel tidak dijamin sama.
+
+Kalau ragu soal API adapter/generator, cek `node_modules/@prisma/adapter-neon/dist/index.d.ts`
+langsung daripada mengandalkan contoh kode dari sumber lain — API-nya berubah antar versi
+major Prisma.
