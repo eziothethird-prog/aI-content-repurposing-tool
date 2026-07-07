@@ -8,11 +8,11 @@
 
 ## Hari 1 — Fondasi & Setup
 
-- [ ] Inisialisasi proyek Next.js 14 (App Router) + TypeScript (strict) + Tailwind CSS
-- [ ] Setup ESLint/Prettier + struktur folder sesuai ARCHITECTURE.md
-- [ ] Buat database Neon + isi `.env` (`DATABASE_URL`) & `.env.example`
-- [ ] Setup Prisma: `schema.prisma` (model `Generation`) + `npx prisma migrate dev --name init`
-- [ ] Buat `lib/prisma.ts` (Prisma client singleton) + verifikasi koneksi
+- [x] Inisialisasi proyek Next.js 14 (App Router) + TypeScript (strict) + Tailwind CSS
+- [x] Setup ESLint/Prettier + struktur folder sesuai ARCHITECTURE.md
+- [x] Buat database Neon + isi `.env` (`DATABASE_URL`) & `.env.example`
+- [x] Setup Prisma: `schema.prisma` (model `Generation`) + `npx prisma migrate dev --name init`
+- [x] Buat `lib/prisma.ts` (Prisma client singleton) + verifikasi koneksi
 
 ## Hari 2 — Abstraksi AI Provider (inti proyek) ⭐
 
