@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Tone {
+  profesional
+  santai
+  storytelling
+}
+
+enum Provider {
+  nvidia
+  anthropic
+}
+
+model Generation {
+  id              String   @id @default(cuid())
+  originalContent String   @db.Text
+  platforms       String[]
+  tone            Tone
+  results         Json
+  provider        Provider
+  createdAt       DateTime @default(now())
+
+  @@index([createdAt])
+}
